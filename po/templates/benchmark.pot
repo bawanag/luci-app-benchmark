@@ -1,0 +1,332 @@
+msgid ""
+msgstr "Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "CPU / SoC"
+msgstr ""
+
+msgid "Board / chipset"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "GPU"
+msgstr ""
+
+msgid "Network / radio"
+msgstr ""
+
+msgid "Battery / charger"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "%d (all cores)"
+msgstr ""
+
+msgid "%d%% of available memory"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Benchmark"
+msgstr ""
+
+msgid "Stability test with stress-ng (CPU, optionally memory) and a LAN speed test with an iperf3 server. Both run only after you switch them on here, and stop when you switch them off or the device reboots; neither starts at boot."
+msgstr ""
+
+msgid "Live monitor"
+msgstr ""
+
+msgid "Stress test (stress-ng)"
+msgstr ""
+
+msgid "CPU workers"
+msgstr ""
+
+msgid "CPU method"
+msgstr ""
+
+msgid "\"all\" cycles through every method; matrixprod, double and float64 load the CPU hardest and run hottest."
+msgstr ""
+
+msgid "Memory stress"
+msgstr ""
+
+msgid "One extra worker that keeps writing and checking this much memory."
+msgstr ""
+
+msgid "Duration (minutes)"
+msgstr ""
+
+msgid "0 runs until you stop it."
+msgstr ""
+
+msgid "Temperature limit (°C)"
+msgstr ""
+
+msgid "Stops the test as soon as any temperature sensor reaches this value; 0 turns the guard off."
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "stress-ng output"
+msgstr ""
+
+msgid "LAN speed test (iperf3 server)"
+msgstr ""
+
+msgid "Test results"
+msgstr ""
+
+msgid "Battery powered (portable / hotspot)"
+msgstr ""
+
+msgid "Mains powered"
+msgstr ""
+
+msgid "%d fan(s)"
+msgstr ""
+
+msgid "RAPL power meter"
+msgstr ""
+
+msgid "Energy Model power estimate"
+msgstr ""
+
+msgid "%d CPUs"
+msgstr ""
+
+msgid "Load %s"
+msgstr ""
+
+msgid "Up %s"
+msgstr ""
+
+msgid "CPU load"
+msgstr ""
+
+msgid "%d/%d cores online"
+msgstr ""
+
+msgid "Memory"
+msgstr ""
+
+msgid "CPU temperature"
+msgstr ""
+
+msgid "Hottest: %s %.1f °C"
+msgstr ""
+
+msgid "CPU package power"
+msgstr ""
+
+msgid "Measured (RAPL)"
+msgstr ""
+
+msgid "CPU power (estimated)"
+msgstr ""
+
+msgid "All cores at full load: about %s"
+msgstr ""
+
+msgid "Battery power"
+msgstr ""
+
+msgid "external power"
+msgstr ""
+
+msgid "Fan"
+msgstr ""
+
+msgid "%d fans"
+msgstr ""
+
+msgid "Thermal throttling"
+msgstr ""
+
+msgid "%d active"
+msgstr ""
+
+msgid "None"
+msgstr ""
+
+msgid "Not triggered"
+msgstr ""
+
+msgid "Core"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Load"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "Estimated power"
+msgstr ""
+
+msgid "offline"
+msgstr ""
+
+msgid "Cluster"
+msgstr ""
+
+msgid "Limit / hardware maximum"
+msgstr ""
+
+msgid "Governor"
+msgstr ""
+
+msgid "(capped)"
+msgstr ""
+
+msgid "Temperatures"
+msgstr ""
+
+msgid "No temperature sensors found."
+msgstr ""
+
+msgid "Fans"
+msgstr ""
+
+msgid "Sensor"
+msgstr ""
+
+msgid "Speed"
+msgstr ""
+
+msgid "PWM duty"
+msgstr ""
+
+msgid "measured"
+msgstr ""
+
+msgid "CPU cores (Energy Model)"
+msgstr ""
+
+msgid "estimated"
+msgstr ""
+
+msgid "Power"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Battery"
+msgstr ""
+
+msgid "Voltage"
+msgstr ""
+
+msgid "Current (now / average)"
+msgstr ""
+
+msgid "Charge"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "External power"
+msgstr ""
+
+msgid "adapter"
+msgstr ""
+
+msgid "none (on battery)"
+msgstr ""
+
+msgid "The CPU estimate looks up each core's full-load power at its current frequency in the kernel Energy Model (the device-tree power table the Energy Aware Scheduler uses) and scales it by the core's load; leakage, memory, modem and Wi-Fi are not included."
+msgstr ""
+
+msgid "Battery power is the fuel gauge's voltage × current. It is close to the whole device's power only when running on battery; on external power most current bypasses the battery."
+msgstr ""
+
+msgid "Stop stress test"
+msgstr ""
+
+msgid "Start stress test"
+msgstr ""
+
+msgid "%d workers"
+msgstr ""
+
+msgid "memory %d%%"
+msgstr ""
+
+msgid "elapsed %s"
+msgstr ""
+
+msgid "%s left"
+msgstr ""
+
+msgid "no time limit"
+msgstr ""
+
+msgid "limit %d °C"
+msgstr ""
+
+msgid "temperature guard off"
+msgstr ""
+
+msgid "Running"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "finished the set duration"
+msgstr ""
+
+msgid "stopped by hand"
+msgstr ""
+
+msgid "stopped by the temperature guard (%d °C on %s)"
+msgstr ""
+
+msgid "stopped by the temperature guard (%d °C)"
+msgstr ""
+
+msgid "Last run: %s, %s"
+msgstr ""
+
+msgid "(none)"
+msgstr ""
+
+msgid "Stop iperf3 server"
+msgstr ""
+
+msgid "Start iperf3 server"
+msgstr ""
+
+msgid "listening on port %d"
+msgstr ""
+
+msgid "Run the client on a computer or phone in the LAN:"
+msgstr ""
+
+msgid "client → router (upload)"
+msgstr ""
+
+msgid "router → client (download)"
+msgstr ""
+
+msgid "4 parallel streams, 30 seconds"
+msgstr ""
+
+msgid "UDP: loss and jitter"
+msgstr ""
+
+msgid "(waiting for a client…)"
+msgstr ""
+
+msgid "A stress test is already running."
+msgstr ""

@@ -1,0 +1,337 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "CPU / SoC"
+msgstr "CPU / SoC"
+
+msgid "Board / chipset"
+msgstr "主板 / 芯片组"
+
+msgid "Storage"
+msgstr "硬盘 / 存储"
+
+msgid "GPU"
+msgstr "GPU"
+
+msgid "Network / radio"
+msgstr "网络 / 射频"
+
+msgid "Battery / charger"
+msgstr "电池 / 充电"
+
+msgid "Other"
+msgstr "其他"
+
+msgid "%d (all cores)"
+msgstr "%d（全部核心）"
+
+msgid "%d%% of available memory"
+msgstr "可用内存的 %d%%"
+
+msgid "Off"
+msgstr "关闭"
+
+msgid "Benchmark"
+msgstr "Benchmark"
+
+msgid "Stability test with stress-ng (CPU, optionally memory) and a LAN speed test with an iperf3 server. Both run only after you switch them on here, and stop when you switch them off or the device reboots; neither starts at boot."
+msgstr "用 stress-ng 做稳定性测试（CPU，可选内存压力），用 iperf3 服务端做内网测速。两者都只在这里手动开启；手动关闭或设备重启后即停止，不会开机自启。"
+
+msgid "Live monitor"
+msgstr "实时监控"
+
+msgid "Stress test (stress-ng)"
+msgstr "压力测试（stress-ng）"
+
+msgid "CPU workers"
+msgstr "CPU 线程数"
+
+msgid "CPU method"
+msgstr "CPU 算法"
+
+msgid "\"all\" cycles through every method; matrixprod, double and float64 load the CPU hardest and run hottest."
+msgstr "all 轮流使用全部算法；matrixprod、double、float64 负载最重、发热最高。"
+
+msgid "Memory stress"
+msgstr "内存压力"
+
+msgid "One extra worker that keeps writing and checking this much memory."
+msgstr "额外启动一个线程，持续写入并校验这么多内存。"
+
+msgid "Duration (minutes)"
+msgstr "时长（分钟）"
+
+msgid "0 runs until you stop it."
+msgstr "0 表示一直运行，直到手动停止。"
+
+msgid "Temperature limit (°C)"
+msgstr "过热保护（°C）"
+
+msgid "Stops the test as soon as any temperature sensor reaches this value; 0 turns the guard off."
+msgstr "任一温度传感器达到该温度即自动停止测试；0 关闭保护。"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "stress-ng output"
+msgstr "stress-ng 输出"
+
+msgid "LAN speed test (iperf3 server)"
+msgstr "内网测速（iperf3 服务端）"
+
+msgid "Test results"
+msgstr "测速记录"
+
+msgid "Battery powered (portable / hotspot)"
+msgstr "电池供电（便携 / 随身热点）"
+
+msgid "Mains powered"
+msgstr "外部电源供电"
+
+msgid "%d fan(s)"
+msgstr "%d 个风扇"
+
+msgid "RAPL power meter"
+msgstr "RAPL 功耗计"
+
+msgid "Energy Model power estimate"
+msgstr "Energy Model 功耗估算"
+
+msgid "%d CPUs"
+msgstr "%d 个 CPU"
+
+msgid "Load %s"
+msgstr "负载 %s"
+
+msgid "Up %s"
+msgstr "已运行 %s"
+
+msgid "CPU load"
+msgstr "CPU 占用"
+
+msgid "%d/%d cores online"
+msgstr "%d/%d 核在线"
+
+msgid "Memory"
+msgstr "内存"
+
+msgid "CPU temperature"
+msgstr "CPU 温度"
+
+msgid "Hottest: %s %.1f °C"
+msgstr "最高：%s %.1f °C"
+
+msgid "CPU package power"
+msgstr "CPU 封装功耗"
+
+msgid "Measured (RAPL)"
+msgstr "实测（RAPL）"
+
+msgid "CPU power (estimated)"
+msgstr "CPU 功耗（估算）"
+
+msgid "All cores at full load: about %s"
+msgstr "全核满载约 %s"
+
+msgid "Battery power"
+msgstr "电池功率"
+
+msgid "external power"
+msgstr "外部供电"
+
+msgid "Fan"
+msgstr "风扇"
+
+msgid "%d fans"
+msgstr "%d 个风扇"
+
+msgid "Thermal throttling"
+msgstr "温控降频"
+
+msgid "%d active"
+msgstr "%d 项生效"
+
+msgid "None"
+msgstr "无"
+
+msgid "Not triggered"
+msgstr "未触发"
+
+msgid "Core"
+msgstr "核心"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Load"
+msgstr "占用"
+
+msgid "Frequency"
+msgstr "频率"
+
+msgid "Estimated power"
+msgstr "估算功耗"
+
+msgid "offline"
+msgstr "离线"
+
+msgid "Cluster"
+msgstr "簇"
+
+msgid "Limit / hardware maximum"
+msgstr "频率上限 / 硬件最大"
+
+msgid "Governor"
+msgstr "调速器"
+
+msgid "(capped)"
+msgstr "（受限）"
+
+msgid "Temperatures"
+msgstr "温度"
+
+msgid "No temperature sensors found."
+msgstr "未找到温度传感器。"
+
+msgid "Fans"
+msgstr "风扇"
+
+msgid "Sensor"
+msgstr "传感器"
+
+msgid "Speed"
+msgstr "转速"
+
+msgid "PWM duty"
+msgstr "PWM 占空比"
+
+msgid "measured"
+msgstr "实测"
+
+msgid "CPU cores (Energy Model)"
+msgstr "CPU 核心（Energy Model）"
+
+msgid "estimated"
+msgstr "估算"
+
+msgid "Power"
+msgstr "功耗"
+
+msgid "Source"
+msgstr "来源"
+
+msgid "Battery"
+msgstr "电池"
+
+msgid "Voltage"
+msgstr "电压"
+
+msgid "Current (now / average)"
+msgstr "电流（瞬时 / 平均）"
+
+msgid "Charge"
+msgstr "电量"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "External power"
+msgstr "外部供电"
+
+msgid "adapter"
+msgstr "适配器"
+
+msgid "none (on battery)"
+msgstr "无（电池供电）"
+
+msgid "The CPU estimate looks up each core's full-load power at its current frequency in the kernel Energy Model (the device-tree power table the Energy Aware Scheduler uses) and scales it by the core's load; leakage, memory, modem and Wi-Fi are not included."
+msgstr "CPU 功耗为估算值：按内核 Energy Model（EAS 调度器使用的设备树功耗表）查每个核心在当前频率下的满载功耗，再乘以该核心的占用率；不含静态漏电、内存、基带和 WiFi。"
+
+msgid "Battery power is the fuel gauge's voltage × current. It is close to the whole device's power only when running on battery; on external power most current bypasses the battery."
+msgstr "电池功率为电量计的电压 × 电流，仅在由电池供电时才接近整机功耗；外部供电时大部分电流不经过电池。"
+
+msgid "Stop stress test"
+msgstr "停止压力测试"
+
+msgid "Start stress test"
+msgstr "开始压力测试"
+
+msgid "%d workers"
+msgstr "%d 线程"
+
+msgid "memory %d%%"
+msgstr "内存 %d%%"
+
+msgid "elapsed %s"
+msgstr "已运行 %s"
+
+msgid "%s left"
+msgstr "剩余 %s"
+
+msgid "no time limit"
+msgstr "不限时"
+
+msgid "limit %d °C"
+msgstr "保护温度 %d °C"
+
+msgid "temperature guard off"
+msgstr "过热保护关闭"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Stopped"
+msgstr "未运行"
+
+msgid "finished the set duration"
+msgstr "已按设定时长完成"
+
+msgid "stopped by hand"
+msgstr "已手动停止"
+
+msgid "stopped by the temperature guard (%d °C on %s)"
+msgstr "过热保护触发（%d °C，传感器 %s）"
+
+msgid "stopped by the temperature guard (%d °C)"
+msgstr "过热保护触发（%d °C）"
+
+msgid "Last run: %s, %s"
+msgstr "上次：%s，%s"
+
+msgid "(none)"
+msgstr "（无）"
+
+msgid "Stop iperf3 server"
+msgstr "关闭 iperf3 服务端"
+
+msgid "Start iperf3 server"
+msgstr "开启 iperf3 服务端"
+
+msgid "listening on port %d"
+msgstr "监听端口 %d"
+
+msgid "Run the client on a computer or phone in the LAN:"
+msgstr "在局域网内的电脑或手机上运行客户端："
+
+msgid "client → router (upload)"
+msgstr "客户端 → 路由器（上传）"
+
+msgid "router → client (download)"
+msgstr "路由器 → 客户端（下载）"
+
+msgid "4 parallel streams, 30 seconds"
+msgstr "4 条并发，30 秒"
+
+msgid "UDP: loss and jitter"
+msgstr "UDP：看丢包与抖动"
+
+msgid "(waiting for a client…)"
+msgstr "（等待客户端连接…）"
+
+msgid "A stress test is already running."
+msgstr "压力测试已在运行。"

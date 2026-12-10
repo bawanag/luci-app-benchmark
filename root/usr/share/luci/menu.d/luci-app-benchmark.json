@@ -1,0 +1,13 @@
+{
+	"admin/status/benchmark": {
+		"title": "Benchmark",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "benchmark"
+		},
+		"depends": {
+			"acl": [ "luci-app-benchmark" ]
+		}
+	}
+}

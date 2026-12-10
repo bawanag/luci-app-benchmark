@@ -1,0 +1,15 @@
+{
+	"luci-app-benchmark": {
+		"description": "Benchmark: stress-ng CPU load, iperf3 server, live CPU / thermal / power readings",
+		"read": {
+			"ubus": {
+				"benchmark": [ "status", "methods" ]
+			}
+		},
+		"write": {
+			"ubus": {
+				"benchmark": [ "stress_start", "stress_stop", "iperf_start", "iperf_stop" ]
+			}
+		}
+	}
+}

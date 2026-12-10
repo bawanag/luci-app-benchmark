@@ -1,0 +1,50 @@
+#!/bin/sh
+# luci-app-benchmark: one stress-ng run, started by rpcd (benchmark.uc) through start-stop-daemon.
+#   $1 CPU workers  $2 cpu-method  $3 duration in seconds (0 = until stopped)
+#   $4 temperature limit in C (0 = off)  $5 memory stress in % of available memory (0 = off)
+# Nothing starts this at boot and its state lives in /var/run, so a reboot always ends a test.
+W=$1 M=$2 D=$3 L=$4 V=${5:-0}
+RUN=/var/run/benchmark-stress
+echo "$W $M $D $L $V $(date +%s)" > $RUN.state
+rm -f $RUN.last
+
+set -- --cpu "$W" --cpu-method "$M" --metrics-brief
+[ "$V" -gt 0 ] && set -- "$@" --vm 1 --vm-bytes "${V}%"
+[ "$D" -gt 0 ] && set -- "$@" --timeout "${D}s" || set -- "$@" --timeout 0
+stress-ng "$@" > $RUN.log 2>&1 &
+child=$!
+
+reason=finished
+trap 'reason=stopped; kill $child 2>/dev/null' TERM INT
+
+# hottest sensor in thermal zones and hwmon, as "<millidegrees> <name>"
+hottest() {
+	max=-1000000 name=
+	for z in /sys/class/thermal/thermal_zone*; do
+		t=$(cat "$z/temp" 2>/dev/null) || continue
+		case $t in ''|*[!0-9-]*) continue ;; esac
+		[ "$t" -lt 200000 ] && [ "$t" -gt "$max" ] && max=$t name=$(cat "$z/type" 2>/dev/null)
+	done
+	for f in /sys/class/hwmon/hwmon*/temp*_input; do
+		t=$(cat "$f" 2>/dev/null) || continue
+		case $t in ''|*[!0-9-]*) continue ;; esac
+		[ "$t" -lt 200000 ] && [ "$t" -gt "$max" ] && max=$t name=$(cat "${f%/*}/name" 2>/dev/null)
+	done
+	echo "$max ${name:-sensor}"
+}
+
+while kill -0 $child 2>/dev/null; do
+	if [ "$L" -gt 0 ]; then
+		set -- $(hottest)
+		if [ $(($1 / 1000)) -ge "$L" ]; then
+			reason="overheat $(($1 / 1000)) $(printf %s "$2" | tr -c 'A-Za-z0-9_.-' _)"
+			kill $child 2>/dev/null
+			break
+		fi
+	fi
+	# sleep in the background so a TERM from the page is handled at once
+	sleep 2 & wait $!
+done
+wait $child 2>/dev/null
+echo "$reason $(date +%s)" > $RUN.last
+rm -f $RUN.state
