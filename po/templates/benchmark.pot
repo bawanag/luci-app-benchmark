@@ -22,6 +22,18 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
+msgid "Charging"
+msgstr ""
+
+msgid "Discharging"
+msgstr ""
+
+msgid "Not charging"
+msgstr ""
+
+msgid "Full"
+msgstr ""
+
 msgid "%d (all cores)"
 msgstr ""
 
@@ -157,6 +169,12 @@ msgstr ""
 msgid "Not triggered"
 msgstr ""
 
+msgid "CPU details"
+msgstr ""
+
+msgid "average load %d%%"
+msgstr ""
+
 msgid "Core"
 msgstr ""
 
@@ -187,7 +205,10 @@ msgstr ""
 msgid "(capped)"
 msgstr ""
 
-msgid "Temperatures"
+msgid "Temperature details"
+msgstr ""
+
+msgid "%d sensors"
 msgstr ""
 
 msgid "No temperature sensors found."
@@ -214,10 +235,13 @@ msgstr ""
 msgid "estimated"
 msgstr ""
 
-msgid "Power"
+msgid "(implausible, probably no battery thermistor)"
 msgstr ""
 
-msgid "Source"
+msgid "Reading"
+msgstr ""
+
+msgid "Power draw"
 msgstr ""
 
 msgid "Battery"
@@ -248,6 +272,15 @@ msgid "The CPU estimate looks up each core's full-load power at its current freq
 msgstr ""
 
 msgid "Battery power is the fuel gauge's voltage × current. It is close to the whole device's power only when running on battery; on external power most current bypasses the battery."
+msgstr ""
+
+msgid "CPU %s (estimated)"
+msgstr ""
+
+msgid "battery %s"
+msgstr ""
+
+msgid "Power details"
 msgstr ""
 
 msgid "Stop stress test"

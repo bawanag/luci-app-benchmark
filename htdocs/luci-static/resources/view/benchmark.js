@@ -31,6 +31,17 @@ function categoryName(c) {
 	}
 }
 
+function batteryStatus(st) {
+	switch (st) {
+	case 'Charging': return _('Charging');
+	case 'Discharging': return _('Discharging');
+	case 'Not charging': return _('Not charging');
+	case 'Full': return _('Full');
+	case null: case undefined: return '—';
+	default: return st;
+	}
+}
+
 function fmtDur(s) {
 	s = Math.max(0, Math.floor(s));
 	const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
@@ -65,7 +76,7 @@ function tile(label, value, sub) {
 	return E('div', { 'style': 'flex:1 1 10em;padding:.6em .8em;border:1px solid rgba(128,128,128,.3);border-radius:4px' }, [
 		E('div', { 'style': 'opacity:.7;font-size:90%' }, label),
 		E('div', { 'style': 'font-size:160%;font-weight:bold;margin:.15em 0' }, value),
-		E('div', { 'style': 'opacity:.7;font-size:85%' }, sub ?? ' ')
+		E('div', { 'style': 'opacity:.7;font-size:85%' }, sub ?? ' ')
 	]);
 }
 
@@ -74,6 +85,22 @@ function table(head, rows) {
 		E('tr', { 'class': 'tr table-titles' }, head.map(h => E('th', { 'class': 'th' }, h))),
 		...rows.map(r => E('tr', { 'class': 'tr' }, r.map(c => E('td', { 'class': 'td' }, c))))
 	]);
+}
+
+// a collapsible block (closed by default) whose open state survives the 2 s refresh: only the summary text
+// and the body's content are replaced
+function details(body) {
+	const title = E('span', { 'style': 'font-weight:bold' });
+	const info = E('span', { 'style': 'opacity:.75;margin-left:.8em' });
+	const el = E('details', { 'style': 'margin:.6em 0;padding:.3em .8em;border:1px solid rgba(128,128,128,.3);border-radius:4px' }, [
+		E('summary', { 'style': 'cursor:pointer;padding:.35em 0;user-select:none' }, [ title, info ]),
+		E('div', { 'style': 'margin:.4em 0' }, body)
+	]);
+	el.setInfo = (t, i) => {
+		title.textContent = t;
+		info.textContent = i ?? '';
+	};
+	return el;
 }
 
 function clusterName(pl) {
@@ -86,6 +113,10 @@ function sensorName(s) {
 	if (s.dev && s.cat == 'disk')
 		n += ` (${s.dev})`;
 	return n;
+}
+
+function hottest(list) {
+	return list.reduce((a, z) => (!a || z.temp > a.temp) ? z : a, null);
 }
 
 return view.extend({
@@ -120,11 +151,14 @@ return view.extend({
 		this.iperfLog = E('pre', { 'style': 'max-height:20em;overflow:auto;font-size:85%;margin:0' });
 
 		this.info = E('div', { 'class': 'cbi-map-descr' });
-		this.tiles = E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:1em' });
+		this.tiles = E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.6em;margin-bottom:.4em' });
 		this.coreBox = E('div');
 		this.sensorBox = E('div');
 		this.fanBox = E('div');
 		this.powerBox = E('div');
+		this.cpuDetails = details(this.coreBox);
+		this.tempDetails = details([ this.sensorBox, this.fanBox ]);
+		this.powerDetails = details(this.powerBox);
 
 		const field = (label, input, hint) => E('div', { 'class': 'cbi-value' }, [
 			E('label', { 'class': 'cbi-value-title' }, label),
@@ -140,10 +174,9 @@ return view.extend({
 			E('div', { 'class': 'cbi-section' }, [
 				E('h3', {}, _('Live monitor')),
 				this.tiles,
-				this.coreBox,
-				this.sensorBox,
-				this.fanBox,
-				this.powerBox
+				this.cpuDetails,
+				this.tempDetails,
+				this.powerDetails
 			]),
 
 			E('div', { 'class': 'cbi-section' }, [
@@ -190,8 +223,7 @@ return view.extend({
 		const usages = online.map(c => c.usage).filter(u => u != null);
 		const avg = usages.length ? usages.reduce((a, b) => a + b, 0) / usages.length : null;
 		const sensors = s.sensors || [];
-		const hot = sensors.reduce((a, z) => (!a || z.temp > a.temp) ? z : a, null);
-		const cpuHot = sensors.filter(z => z.cat == 'cpu').reduce((a, z) => (!a || z.temp > a.temp) ? z : a, null);
+		const hot = hottest(sensors), cpuHot = hottest(sensors.filter(z => z.cat == 'cpu'));
 		const pw = s.power || {}, bat = pw.battery;
 		const rapl = (pw.rapl || []).find(r => !r.sub && /^package/.test(r.name)) || (pw.rapl || []).find(r => !r.sub);
 		const mem = s.memory || {};
@@ -215,6 +247,7 @@ return view.extend({
 			_('Up %s').format(fmtDur(s.uptime || 0))
 		]);
 
+		// ---- tiles
 		const tiles = [
 			tile(_('CPU load'), avg == null ? '—' : `${avg.toFixed(0)}%`, _('%d/%d cores online').format(online.length, cpus.length)),
 			tile(_('Memory'), memUsed == null ? '—' : `${memUsed.toFixed(0)}%`,
@@ -228,7 +261,7 @@ return view.extend({
 			tiles.push(tile(_('CPU power (estimated)'), watts(pw.em_mw), _('All cores at full load: about %s').format(watts(pw.em_mw_max))));
 		if (bat)
 			tiles.push(tile(_('Battery power'), watts(bat.mw),
-				`${bat.capacity ?? '—'}% · ${bat.status ?? ''}${(bat.usb || bat.ac) ? ' · ' + _('external power') : ''}`));
+				`${bat.capacity ?? '—'}% · ${batteryStatus(bat.status)}${(bat.usb || bat.ac) ? ' · ' + _('external power') : ''}`));
 		if (fans.length) {
 			const f = fans.find(x => x.rpm != null) || fans[0];
 			tiles.push(tile(_('Fan'), f.rpm != null ? `${f.rpm} RPM` : `${f.pwm.toFixed(0)}%`,
@@ -238,14 +271,21 @@ return view.extend({
 			throttled.length ? throttled.map(c => `${c.type.replace(/^thermal-/, '')} ${c.cur}/${c.max}`).join(', ') : _('Not triggered')));
 		dom.content(this.tiles, tiles);
 
+		// ---- CPU details: per core and per cluster
 		const hasEm = cpus.some(c => c.mw != null);
+		const freqs = online.map(c => c.khz).filter(k => k != null);
+		const fmin = freqs.length ? Math.min(...freqs) : null, fmax = freqs.length ? Math.max(...freqs) : null;
+		this.cpuDetails.setInfo(_('CPU details'), [
+			_('%d/%d cores online').format(online.length, cpus.length),
+			avg == null ? null : _('average load %d%%').format(Math.round(avg)),
+			fmin == null ? null : (fmin == fmax ? mhz(fmin) : `${Math.round(fmin / 1000)}–${mhz(fmax)}`)
+		].filter(Boolean).join(' · '));
 		dom.content(this.coreBox, [
-			table([ _('Core'), _('Type'), _('Load'), '', _('Frequency') ].concat(hasEm ? [ _('Estimated power') ] : []),
+			table([ _('Core'), _('Type'), _('Load'), _('Frequency') ].concat(hasEm ? [ _('Estimated power') ] : []),
 				cpus.map(c => [
 					`CPU${c.cpu}`,
 					c.core ?? '—',
-					c.online ? (c.usage == null ? '—' : `${c.usage.toFixed(0)}%`) : _('offline'),
-					E('div', { 'style': 'min-width:8em' }, bar(c.usage, c.usage == null ? '' : `${c.usage.toFixed(1)}%`)),
+					c.online ? E('div', { 'style': 'min-width:10em' }, bar(c.usage, c.usage == null ? '—' : `${c.usage.toFixed(0)}%`)) : _('offline'),
 					c.online ? mhz(c.khz) : '—'
 				].concat(hasEm ? [ c.mw == null ? '—' : `${Math.round(c.mw)} mW` ] : []))),
 			(s.policies || []).length ? table([ _('Cluster'), _('Frequency'), _('Limit / hardware maximum'), _('Governor') ],
@@ -257,21 +297,24 @@ return view.extend({
 				])) : ''
 		]);
 
+		// ---- temperature details, grouped by category (and fans)
 		const groups = CATEGORY_ORDER.map(cat => [ cat, sensors.filter(z => z.cat == cat) ]).filter(g => g[1].length);
-		dom.content(this.sensorBox, [
-			E('h4', {}, _('Temperatures')),
-			groups.length ? groups.map(g => E('div', { 'style': 'margin-bottom:.6em' }, [
-				E('div', { 'style': 'font-weight:bold;margin-bottom:.25em' }, categoryName(g[0])),
-				E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.4em' }, g[1].map(z =>
-					E('div', { 'style': 'padding:.25em .5em;border:1px solid rgba(128,128,128,.25);border-radius:3px;min-width:9em' }, [
-						E('span', { 'style': 'opacity:.75' }, sensorName(z) + ' '),
-						E('span', { 'style': tempStyle(z.temp) }, `${z.temp.toFixed(1)} °C`)
-					])))
-			])) : E('p', {}, _('No temperature sensors found.'))
-		]);
+		this.tempDetails.setInfo(_('Temperature details'), [
+			groups.length ? _('%d sensors').format(sensors.length) : _('No temperature sensors found.'),
+			...groups.map(g => `${categoryName(g[0])} ${hottest(g[1]).temp.toFixed(1)} °C`),
+			fans.length ? _('%d fan(s)').format(fans.length) : null
+		].filter(Boolean).join(' · '));
+		dom.content(this.sensorBox, groups.length ? groups.map(g => E('div', { 'style': 'margin-bottom:.7em' }, [
+			E('div', { 'style': 'font-weight:bold;margin-bottom:.3em' }, categoryName(g[0])),
+			E('div', { 'style': 'display:flex;flex-wrap:wrap;gap:.4em' }, g[1].map(z =>
+				E('div', { 'style': 'padding:.25em .6em;border:1px solid rgba(128,128,128,.25);border-radius:3px;min-width:8em' }, [
+					E('span', { 'style': 'opacity:.75' }, sensorName(z) + ' '),
+					E('span', { 'style': tempStyle(z.temp) }, `${z.temp.toFixed(1)} °C`)
+				])))
+		])) : E('p', {}, _('No temperature sensors found.')));
 
 		dom.content(this.fanBox, fans.length ? [
-			E('h4', {}, _('Fans')),
+			E('div', { 'style': 'font-weight:bold;margin-bottom:.3em' }, _('Fans')),
 			table([ _('Sensor'), _('Speed'), _('PWM duty') ], fans.map(f => [
 				`${f.chip} ${f.label}`,
 				f.rpm != null ? `${f.rpm} RPM` : '—',
@@ -279,6 +322,7 @@ return view.extend({
 			]))
 		] : []);
 
+		// ---- power details
 		const prow = [];
 		for (let r of pw.rapl || [])
 			prow.push([ `RAPL ${r.sub ? '└ ' : ''}${r.name}`, r.w == null ? '—' : `${r.w.toFixed(2)} W`, _('measured') ]);
@@ -286,19 +330,29 @@ return view.extend({
 			prow.push([ `${h.chip} ${h.label}`, watts(h.mw), _('measured') ]);
 		if (pw.em_mw_max)
 			prow.push([ _('CPU cores (Energy Model)'), watts(pw.em_mw), _('estimated') ]);
+
+		// some fuel gauges report a fixed default (75.0 °C on the ZTE F50) when no battery thermistor is read
+		let batTemp = '—';
+		if (bat?.temp != null) {
+			const bt = bat.temp / 10, others = sensors.map(z => z.temp);
+			batTemp = `${bt.toFixed(1)} °C`;
+			if (bt >= 60 && others.length && Math.max(...others) < bt - 15)
+				batTemp += ' ' + _('(implausible, probably no battery thermistor)');
+		}
+
 		const pbox = [];
 		if (prow.length)
-			pbox.push(E('h4', {}, _('Power')), table([ _('Source'), _('Power'), '' ], prow));
+			pbox.push(table([ _('Reading'), _('Power draw'), _('Type') ], prow));
 		if (bat) {
-			pbox.push(E('h4', {}, _('Battery')), table(
-				[ _('Voltage'), _('Current (now / average)'), _('Power'), _('Charge'), _('Status'), _('Temperature'), _('External power') ],
+			pbox.push(E('div', { 'style': 'font-weight:bold;margin:.6em 0 .3em' }, _('Battery')), table(
+				[ _('Voltage'), _('Current (now / average)'), _('Power draw'), _('Charge'), _('Status'), _('Temperature'), _('External power') ],
 				[[
 					bat.uv == null ? '—' : `${(bat.uv / 1e6).toFixed(3)} V`,
 					`${bat.ua == null ? '—' : (bat.ua / 1000).toFixed(0)} / ${bat.ua_avg == null ? '—' : (bat.ua_avg / 1000).toFixed(0)} mA`,
 					watts(bat.mw),
 					bat.capacity == null ? '—' : `${bat.capacity}%`,
-					bat.status ?? '—',
-					bat.temp == null ? '—' : `${(bat.temp / 10).toFixed(1)} °C`,
+					batteryStatus(bat.status),
+					batTemp,
 					[ bat.usb ? 'USB' : null, bat.ac ? _('adapter') : null ].filter(Boolean).join(' + ') || _('none (on battery)')
 				]]));
 		}
@@ -310,6 +364,18 @@ return view.extend({
 		if (notes.length)
 			pbox.push(E('div', { 'class': 'cbi-value-description' }, notes.join(' ')));
 		dom.content(this.powerBox, pbox);
+
+		const psum = [];
+		if (rapl)
+			psum.push(`RAPL ${rapl.w == null ? '—' : rapl.w.toFixed(2) + ' W'}`);
+		else if (pw.em_mw_max)
+			psum.push(_('CPU %s (estimated)').format(watts(pw.em_mw)));
+		for (let h of (pw.hwmon || []).slice(0, 2))
+			psum.push(`${h.label} ${watts(h.mw)}`);
+		if (bat)
+			psum.push(_('battery %s').format(watts(bat.mw)));
+		this.powerDetails.setInfo(_('Power details'), psum.join(' · '));
+		this.powerDetails.style.display = pbox.length ? '' : 'none';
 	},
 
 	updateStress: function(st) {

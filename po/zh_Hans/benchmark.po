@@ -27,6 +27,18 @@ msgstr "电池 / 充电"
 msgid "Other"
 msgstr "其他"
 
+msgid "Charging"
+msgstr "充电中"
+
+msgid "Discharging"
+msgstr "放电中"
+
+msgid "Not charging"
+msgstr "未充电"
+
+msgid "Full"
+msgstr "已充满"
+
 msgid "%d (all cores)"
 msgstr "%d（全部核心）"
 
@@ -162,6 +174,12 @@ msgstr "无"
 msgid "Not triggered"
 msgstr "未触发"
 
+msgid "CPU details"
+msgstr "CPU 详细信息"
+
+msgid "average load %d%%"
+msgstr "平均占用 %d%%"
+
 msgid "Core"
 msgstr "核心"
 
@@ -192,8 +210,11 @@ msgstr "调速器"
 msgid "(capped)"
 msgstr "（受限）"
 
-msgid "Temperatures"
-msgstr "温度"
+msgid "Temperature details"
+msgstr "温度详细信息"
+
+msgid "%d sensors"
+msgstr "%d 个传感器"
 
 msgid "No temperature sensors found."
 msgstr "未找到温度传感器。"
@@ -219,11 +240,14 @@ msgstr "CPU 核心（Energy Model）"
 msgid "estimated"
 msgstr "估算"
 
-msgid "Power"
-msgstr "功耗"
+msgid "(implausible, probably no battery thermistor)"
+msgstr "（读数可疑，可能未接电池热敏电阻）"
 
-msgid "Source"
-msgstr "来源"
+msgid "Reading"
+msgstr "数据来源"
+
+msgid "Power draw"
+msgstr "功率"
 
 msgid "Battery"
 msgstr "电池"
@@ -254,6 +278,15 @@ msgstr "CPU 功耗为估算值：按内核 Energy Model（EAS 调度器使用的
 
 msgid "Battery power is the fuel gauge's voltage × current. It is close to the whole device's power only when running on battery; on external power most current bypasses the battery."
 msgstr "电池功率为电量计的电压 × 电流，仅在由电池供电时才接近整机功耗；外部供电时大部分电流不经过电池。"
+
+msgid "CPU %s (estimated)"
+msgstr "CPU %s（估算）"
+
+msgid "battery %s"
+msgstr "电池 %s"
+
+msgid "Power details"
+msgstr "功耗详细信息"
 
 msgid "Stop stress test"
 msgstr "停止压力测试"

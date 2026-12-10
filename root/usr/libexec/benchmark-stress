@@ -9,7 +9,12 @@ echo "$W $M $D $L $V $(date +%s)" > $RUN.state
 rm -f $RUN.last
 
 set -- --cpu "$W" --cpu-method "$M" --metrics-brief
-[ "$V" -gt 0 ] && set -- "$@" --vm 1 --vm-bytes "${V}%"
+# stress-ng's own "available memory" leaves out the page cache, so "50%" would map far less than the page
+# shows; size the worker from MemAvailable instead and keep its pages mapped for the whole run
+if [ "$V" -gt 0 ]; then
+	avail=$(awk '/^MemAvailable:/ { print $2 }' /proc/meminfo)
+	set -- "$@" --vm 1 --vm-bytes "$((${avail:-0} * V / 100))k" --vm-keep
+fi
 [ "$D" -gt 0 ] && set -- "$@" --timeout "${D}s" || set -- "$@" --timeout 0
 stress-ng "$@" > $RUN.log 2>&1 &
 child=$!
