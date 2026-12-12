@@ -1,3 +1,5 @@
 *.lmo
 /build/
 __pycache__/
+/dist/
+/build.log

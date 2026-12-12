@@ -1,0 +1,40 @@
+# 推送到 main 后，用 OpenWrt 25.12.6 x86_64 SDK 编译 apk 包并发布到 Release
+# 运行环境见 ci-templates（OpenWrt 上的 act_runner + 临时容器）
+name: build-and-release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'LICENSE']
+  workflow_dispatch:
+env:
+  KEEP_RELEASES: 5            # 只保留最近 5 个自动 Release
+jobs:
+  build:
+    if: ${{ !contains(github.event.head_commit.message, '[skip ci]') }}
+    runs-on: ci-openwrt-sdk
+    steps:
+      - name: Checkout
+        env: { GITEA_TOKEN: "${{ secrets.GITEA_TOKEN }}" }
+        run: ci-checkout .
+      - name: Build apk
+        run: |
+          set -euo pipefail
+          src="$PWD"
+          # luci.mk 用目录名当包名，所以复制成 package/luci-app-benchmark
+          rm -rf "$SDK_DIR/package/luci-app-benchmark"
+          cp -a "$src" "$SDK_DIR/package/luci-app-benchmark"
+          rm -rf "$SDK_DIR/package/luci-app-benchmark/.git"
+          cd "$SDK_DIR"
+          printf 'CONFIG_PACKAGE_luci-app-benchmark=m\nCONFIG_PACKAGE_luci-i18n-benchmark-zh-cn=m\n' >> .config
+          make defconfig >/dev/null 2>&1
+          make package/luci-app-benchmark/compile -j4 V=s > "$src/build.log" 2>&1 || {
+            grep -nE "ERROR|Error [0-9]|error:|No rule" "$src/build.log" | grep -v ignored | head -30
+            tail -60 "$src/build.log"; exit 1; }
+          mkdir -p "$src/dist"
+          find bin/packages -type f -name '*benchmark*' -exec cp -v {} "$src/dist/" \;
+      - name: Publish release
+        env: { GITEA_TOKEN: "${{ secrets.GITEA_TOKEN }}" }
+        run: |
+          ls -l dist
+          [ -n "$(ls dist)" ] || { echo "没有编译出 apk" >&2; exit 1; }
+          gitea-release dist/*
